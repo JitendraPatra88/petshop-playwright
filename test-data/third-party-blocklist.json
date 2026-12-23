@@ -1,0 +1,7 @@
+{
+  "_comment": "Third-party marketing / engagement services stubbed out during tests. They inject time-based pop-ups (observed: MoEngage on-site campaign iframe intercepting clicks) that are not part of any shopper journey under test. Requests are answered with an empty 200 so no console noise is produced. Set BLOCK_THIRD_PARTY=false to run with them enabled (e.g. for an exploratory 'real user' run).",
+  "hosts": [
+    "moengage\\.com",
+    "mouseflow\\.com"
+  ]
+}

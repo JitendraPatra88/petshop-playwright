@@ -1,0 +1,50 @@
+{
+  "_comment": "Console errors that are investigated and quarantined. Each entry needs a reason (and a bug id when it is the store's fault) so this list is reviewed, not just grown. Anything NOT matched fails TC-S01. Allowlisted errors that occur are still listed as annotations on the test in the HTML report.",
+  "allowed": [
+    {
+      "pattern": "api/unstable/graphql\\.json",
+      "bug": "BUG-02",
+      "reason": "Hydrogen customer-privacy/consent call returns 401 for anonymous visitors on every page."
+    },
+    {
+      "pattern": "status of 401",
+      "bug": "BUG-02",
+      "reason": "Same consent 401 surfaced as a generic 'Failed to load resource' message."
+    },
+    {
+      "pattern": "cart/update\\.js",
+      "bug": "BUG-03",
+      "reason": "Nosto's Shopify integration calls the legacy Liquid AJAX endpoint /cart/update.js, which returns HTTP 500 on this headless store."
+    },
+    {
+      "pattern": "Nosto: error updating cart|connect\\.nosto\\.com",
+      "bug": "BUG-03",
+      "reason": "Nosto's own log line for the same failed /cart/update.js call."
+    },
+    {
+      "pattern": "Minified React error #421",
+      "bug": "BUG-07",
+      "reason": "Intermittent first-party hydration error: a Suspense boundary received an update before it finished hydrating."
+    },
+    {
+      "pattern": "MoEngage Web SDK initialised multiple times",
+      "bug": "",
+      "reason": "Test artefact: appears only while MoEngage is stubbed by the suite (third-party-blocklist.json); not seen with the real SDK."
+    },
+    {
+      "pattern": "facebook|fbevents|Meta Pixel|Cookie “_fbp”",
+      "bug": "",
+      "reason": "Third-party marketing pixel (Firefox also reports its _fbp cookie being rejected for an invalid domain); outside the store's control."
+    },
+    {
+      "pattern": "freshchat|freshworks",
+      "bug": "",
+      "reason": "Third-party chat widget."
+    },
+    {
+      "pattern": "googletagmanager|google-analytics|doubleclick|gtag",
+      "bug": "",
+      "reason": "Third-party analytics."
+    }
+  ]
+}

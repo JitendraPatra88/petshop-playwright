@@ -1,0 +1,33 @@
+{
+  "name": "petshop-testing",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript user-journey suite for The PetShop (thepetshop.com, UAE)",
+  "private": true,
+  "scripts": {
+    "test": "playwright test --project=chromium-desktop --project=mobile-chrome",
+    "test:smoke": "playwright test --project=chromium-desktop --project=mobile-chrome --grep @smoke",
+    "test:regression": "playwright test --project=chromium-desktop --project=mobile-chrome --grep @regression",
+    "test:chromium": "playwright test --project=chromium-desktop",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "test:firefox": "playwright test --project=firefox-desktop",
+    "test:all-browsers": "playwright test",
+    "test:headed": "playwright test --project=chromium-desktop --headed --workers=1",
+    "test:debug": "playwright test --project=chromium-desktop --debug",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "e2e",
+    "qa"
+  ],
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.1.2"
+  }
+}

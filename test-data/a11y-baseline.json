@@ -1,0 +1,7 @@
+{
+  "_comment": "Accessibility ratchet for the homepage. Axe rule ids already failing at 'critical' impact when the suite was written (first run 2026-12-23). The test fails only on NEW critical rules, so the team can burn down this backlog without the check being permanently red. Remove an id once fixed.",
+  "page": "/",
+  "knownCriticalRules": [
+    "button-name"
+  ]
+}

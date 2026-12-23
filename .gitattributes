@@ -1,0 +1,8 @@
+# Normalise line endings so Windows checkouts and the Linux CI runner see identical files.
+* text=auto eol=lf
+
+# Binary deliverables
+*.zip binary
+*.png binary
+*.jpg binary
+*.webm binary

@@ -1,0 +1,24 @@
+{
+  "_comment": "Data-driven delivery-location checks. 'expressExpected' is the business expectation for 60-minute delivery coverage (Dubai & Abu Dhabi selected areas per the store's published coverage).",
+  "locations": [
+    {
+      "id": "dubai-marina",
+      "search": "Dubai Marina",
+      "suggestion": "Dubai Marina - Dubai - United Arab Emirates",
+      "headerMustContain": "Dubai Marina",
+      "expressExpected": true
+    },
+    {
+      "id": "fujairah",
+      "search": "Fujairah",
+      "suggestion": "Fujairah - United Arab Emirates",
+      "headerMustContain": "Fujairah",
+      "expressExpected": false
+    }
+  ],
+  "expressServiceHours": {
+    "_comment": "Assumed 60-minute service window in store time (Asia/Dubai). Outside it the store may show different options, so the test relaxes the express assertion and records an annotation instead of failing. Confirm real hours with the business.",
+    "open": "08:00",
+    "close": "22:00"
+  }
+}

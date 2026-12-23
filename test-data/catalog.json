@@ -1,0 +1,34 @@
+{
+  "_comment": "Catalogue entry points. Only stable identifiers (category paths, brand names, search terms) live here. Prices and stock are read from the live page at run time, never stored.",
+  "category": {
+    "petType": "Cat",
+    "parentCollectionPath": "/collections/cat-food-c119",
+    "parentHeading": "Cat Food",
+    "subCategoryLink": "Dry Food",
+    "subCategoryHeading": "Cat Dry Food",
+    "minimumProductsExpected": 1
+  },
+  "brandSearches": [
+    { "term": "Royal Canin", "mustContain": "royal canin" },
+    { "term": "Whiskas", "mustContain": "whiskas" }
+  ],
+  "brandFilter": {
+    "collectionPath": "/collections/cat-dry-food-c1179",
+    "brand": "Hill's Science Plan"
+  },
+  "sortCheck": {
+    "collectionPath": "/collections/cat-dry-food-c1179",
+    "option": "Price: Low - High"
+  },
+  "productCandidates": [
+    "/products/royal-canin-digestive-care-adult-dry-cat-food",
+    "/products/royal-canin-sterilised-37-adult-dry-cat-food",
+    "/products/whiskas-adult-ocean-fish-dry-cat-food"
+  ],
+  "bundleCandidates": [
+    "/products/royal-canin-digestive-care-adult-dry-cat-food",
+    "/products/royal-canin-sterilised-37-adult-dry-cat-food",
+    "/products/acana-indoor-entree-dry-cat-food"
+  ],
+  "cartQuantity": 3
+}

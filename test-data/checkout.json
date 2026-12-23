@@ -1,0 +1,11 @@
+{
+  "_comment": "Dummy guest shipping details used only to reveal shipping methods on Shopify checkout. The suite never clicks 'Pay now' and a network guard aborts any order-completion request.",
+  "guestAddress": {
+    "lastName": "Automation",
+    "firstName": "QA",
+    "address": "Marina Walk",
+    "city": "Dubai",
+    "emirate": "Dubai"
+  },
+  "vatRatePercent": 5
+}
