@@ -1,8 +1,10 @@
 {
-  "_comment": "Dummy guest shipping details used only to reveal shipping methods on Shopify checkout. The suite never clicks 'Pay now' and a network guard aborts any order-completion request.",
+  "_comment": "Guest checkout inputs. The address is a dummy, used only to make shipping methods appear. The suite never clicks 'Pay now', and a network guard aborts any order submission.",
+  "searchTerm": "Royal Canin",
+  "quantity": 2,
   "guestAddress": {
-    "lastName": "Automation",
     "firstName": "QA",
+    "lastName": "Automation",
     "address": "Marina Walk",
     "city": "Dubai",
     "emirate": "Dubai"

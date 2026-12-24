@@ -1,22 +1,22 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-/** Site header (ARIA "banner"): logo, search, delivery location, wishlist, cart. */
+/**
+ * Site header (ARIA "banner"): logo, search, delivery location, wishlist and cart.
+ *
+ * The desktop and mobile headers are both in the DOM and only one is visible, so every
+ * locator is filtered to the visible copy. That is what lets one class serve both layouts.
+ */
 export class Header {
-  readonly banner: Locator;
   readonly logo: Locator;
   readonly searchBox: Locator;
   readonly wishlistLink: Locator;
   readonly cartLink: Locator;
-  /**
-   * Desktop label: "60-minute Delivery: Select your Location";
-   * mobile label / after a choice: "Deliver to: <area>".
-   */
+  /** Reads "60-minute Delivery: Select your Location" at first, "Deliver to: <area>" after a choice. */
   readonly deliveryLocationButton: Locator;
 
-  constructor(private readonly page: Page) {
-    // Desktop and mobile headers are both in the DOM; only one is visible.
-    this.banner = page.getByRole('banner').filter({ visible: true }).first();
-    this.logo = this.banner.getByRole('link', { name: 'The Petshop' }).filter({ visible: true }).first();
+  constructor(page: Page) {
+    const banner = page.getByRole('banner').filter({ visible: true }).first();
+    this.logo = banner.getByRole('link', { name: 'The Petshop' }).filter({ visible: true }).first();
     this.searchBox = page
       .getByRole('textbox', { name: 'What do you think your pet needs?' })
       .filter({ visible: true })
@@ -30,20 +30,23 @@ export class Header {
       .first();
   }
 
+  /** Search the store: type the term and press Enter, as a shopper would. */
   async search(term: string): Promise<void> {
     await this.searchBox.fill(term);
     await this.searchBox.press('Enter');
   }
 
-  async cartCount(): Promise<number> {
-    const text = (await this.cartLink.innerText()).trim();
-    return Number.parseInt(text.match(/\d+/)?.[0] ?? '0', 10);
-  }
-
+  /** Assert the number on the cart icon (total units, not lines). */
   async expectCartCount(count: number): Promise<void> {
-    await expect(this.cartLink).toHaveText(new RegExp(`^\\s*${count}\\s*$`));
+    await expect(this.cartLink).toHaveText(String(count));
   }
 
+  /** Assert the number on the wishlist icon. */
+  async expectWishlistCount(count: number): Promise<void> {
+    await expect(this.wishlistLink).toHaveText(String(count));
+  }
+
+  /** Open the "Set your Delivery Location" dialog (see LocationPicker). */
   async openDeliveryLocationPicker(): Promise<void> {
     await this.deliveryLocationButton.click();
   }

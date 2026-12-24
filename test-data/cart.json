@@ -1,0 +1,4 @@
+{
+  "_comment": "Input for TC-M03. Expected amounts are never stored: they are calculated from the live unit price.",
+  "increasedQuantity": 3
+}

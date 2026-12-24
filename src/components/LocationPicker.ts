@@ -2,12 +2,12 @@ import { expect, type Locator, type Page } from '@playwright/test';
 
 /** "Set your Delivery Location" dialog (Google Places autocomplete + Confirm). */
 export class LocationPicker {
-  readonly dialog: Locator;
-  /** Visibility is asserted on the heading: the headless-UI dialog root is zero-size. */
-  readonly title: Locator;
-  readonly searchBox: Locator;
-  readonly confirmButton: Locator;
-  readonly currentlySelected: Locator;
+  private readonly dialog: Locator;
+  /** Visibility is asserted on the heading because the dialog root is a zero-size wrapper. */
+  private readonly title: Locator;
+  private readonly searchBox: Locator;
+  private readonly confirmButton: Locator;
+  private readonly currentlySelected: Locator;
 
   constructor(page: Page) {
     this.dialog = page.getByRole('dialog').filter({
@@ -19,23 +19,27 @@ export class LocationPicker {
     this.currentlySelected = this.dialog.getByRole('heading', { name: 'Currently selected:' });
   }
 
+  /** Assert the dialog is open and ready for typing. */
   async expectOpen(): Promise<void> {
     await expect(this.title).toBeVisible();
     await expect(this.searchBox).toBeEditable();
   }
 
   /**
-   * Type like a user (autocomplete reacts to key events, not to fill()),
-   * pick the suggestion, confirm, and wait for the dialog to close.
+   * Search for an area, pick the suggestion, confirm, and wait for the dialog to close.
+   *
+   * @param searchTerm what the shopper types, e.g. "Dubai Marina"
+   * @param suggestion the exact autocomplete entry to pick
    */
   async chooseLocation(searchTerm: string, suggestion: string): Promise<void> {
     await this.expectOpen();
     await this.searchBox.clear();
+    // The autocomplete reacts to key events, which fill() does not send. The 50 ms delay is
+    // the typing speed, not a wait.
     await this.searchBox.pressSequentially(searchTerm, { delay: 50 });
     const option = this.dialog.getByRole('button', { name: suggestion, exact: true });
-    // Observed race: the suggestion list can stay stuck on results for a partial
-    // query (e.g. "Dubai" instead of "Dubai Marina"). Like a user, re-trigger the
-    // autocomplete with a space + backspace until the wanted suggestion appears.
+    // BUG-09: the list can stay stuck on results for a partial query ("Dubai" instead of
+    // "Dubai Marina"). Re-trigger it with space + backspace, as a user would, until it catches up.
     await expect(async () => {
       if (!(await option.isVisible())) {
         await this.searchBox.press('End');

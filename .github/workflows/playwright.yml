@@ -5,8 +5,9 @@ on:
     branches: ['**']
   pull_request:
   schedule:
-    # Nightly full regression at 02:00 UAE (22:00 UTC) - quiet hours for the live store.
-    - cron: '0 22 * * *'
+    # Daily full regression at 09:00 UAE (05:00 UTC). Early, but inside the 60-minute delivery
+    # window: outside it, TC-C02 can only record what Dubai shows, not check it.
+    - cron: '0 5 * * *'
   workflow_dispatch:
     inputs:
       pack:
@@ -29,13 +30,13 @@ permissions:
 
 jobs:
   e2e:
-    name: E2E (smoke on push/PR, regression nightly)
+    name: E2E (smoke on push/PR, regression daily)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       CI: 'true'
       WORKERS: '2'
-      # Push / PR -> smoke. Nightly -> regression. Manual -> chosen pack.
+      # Push / PR -> smoke. Daily -> regression. Manual -> chosen pack.
       PACK: ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && 'smoke' || inputs.pack || 'regression' }}
       PROJECTS: ${{ inputs.projects || 'chromium-desktop mobile-chrome' }}
     steps:
@@ -69,7 +70,7 @@ jobs:
           path: reports/html
           retention-days: 14
 
-      - name: Upload traces / screenshots / videos of failures
+      - name: Upload traces and screenshots of failures
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:

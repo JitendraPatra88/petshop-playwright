@@ -1,0 +1,5 @@
+{
+  "_comment": "Minimum merchandising content on a healthy homepage. Banners and section titles are seasonal, so only their presence is checked, never their text.",
+  "minimumCollectionLinks": 5,
+  "minimumSectionHeadings": 3
+}

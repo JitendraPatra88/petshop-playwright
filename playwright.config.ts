@@ -4,11 +4,8 @@ import { env } from './config/env';
 /**
  * The PetShop user-journey suite.
  *
- * Target is a LIVE production store, so the config deliberately favours
- * politeness and stability over raw speed:
- *  - low worker count, no tight loops
- *  - generous navigation/expect timeouts (real CDN, real third-party scripts)
- *  - trace / screenshot / video kept only when a test fails or is retried
+ * The target is a LIVE production store, so the settings favour politeness and stability over
+ * raw speed: few workers, and time limits that suit a real network.
  */
 export default defineConfig({
   testDir: './tests',
@@ -17,7 +14,9 @@ export default defineConfig({
   forbidOnly: env.isCI,
   retries: env.retries,
   workers: env.workers,
-  timeout: 120_000,
+  // Limits, not waits: a healthy test never gets near them. The longest journey (TC-C01, five
+  // pages and Shopify checkout) needed up to 110 s on a fully loaded laptop.
+  timeout: 180_000,
   expect: { timeout: 15_000 },
 
   reporter: [
@@ -33,9 +32,11 @@ export default defineConfig({
     timezoneId: env.storeTimezone,
     actionTimeout: 20_000,
     navigationTimeout: 45_000,
+    // Evidence is kept only for failed attempts, and linked from the HTML report. Video is off on
+    // purpose: on a busy machine the encoder fell behind and blocked the browser from closing,
+    // which failed tests whose steps had all passed. A trace has a film strip of every action.
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
     launchOptions: { slowMo: env.slowMo },
   },
 
@@ -45,14 +46,13 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
     {
-      // Mobile viewport on Chromium engine (Pixel 7): covers the responsive layout
-      // (hamburger menu, filter drawer, "Deliver to" header) without another browser download.
+      // The mobile layout (hamburger menu, filter drawer) on the Chromium engine.
       name: 'mobile-chrome',
       use: { ...devices['Pixel 7'] },
     },
     {
-      // Cross-engine check. Not in the default run to keep live-site traffic low;
-      // run with: npm run test:firefox
+      // A second browser engine. Not part of `npm test`, to keep live-site traffic low.
+      // Run it with: npm run test:firefox
       name: 'firefox-desktop',
       use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
     },
